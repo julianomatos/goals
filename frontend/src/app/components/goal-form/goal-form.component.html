@@ -1,0 +1,114 @@
+<div class="goal-form-page">
+  <div class="goal-form-card">
+
+    <header class="goal-form-card__header">
+      <a class="btn btn--ghost btn--sm" routerLink="/goals" aria-label="Voltar para lista">← Voltar</a>
+      <h1 class="goal-form-card__title">
+        {{ isEditMode() ? 'Editar Meta' : 'Nova Meta' }}
+      </h1>
+    </header>
+
+    @if (loading() && isEditMode()) {
+      <p class="goal-form-card__loading" aria-live="polite">Carregando dados da meta...</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="goal-form" novalidate>
+
+      <!-- Título -->
+      <div class="form-group">
+        <label class="form-label" for="titulo">Título da Meta</label>
+        <input
+          type="text"
+          class="form-control"
+          id="titulo"
+          formControlName="titulo"
+          placeholder="Ex: Viagem para Europa"
+          autocomplete="off"
+          [class.is-invalid]="hasError('titulo')"
+        />
+        @if (hasError('titulo')) {
+          <span class="form-error" role="alert">{{ getError('titulo') }}</span>
+        }
+      </div>
+
+      <!-- Valor + Data (row) -->
+      <div class="goal-form__row">
+        <div class="form-group">
+          <label class="form-label" for="valorAlvo">Valor Alvo</label>
+          <div class="input-currency">
+            <span class="input-currency__prefix" aria-hidden="true">R$</span>
+            <input
+              type="number"
+              class="form-control"
+              id="valorAlvo"
+              formControlName="valorAlvo"
+              placeholder="0,00"
+              min="0.01"
+              step="0.01"
+              [class.is-invalid]="hasError('valorAlvo')"
+            />
+          </div>
+          @if (hasError('valorAlvo')) {
+            <span class="form-error" role="alert">{{ getError('valorAlvo') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="dataAlvo">Data Alvo</label>
+          <input
+            type="date"
+            class="form-control"
+            id="dataAlvo"
+            formControlName="dataAlvo"
+            [min]="today"
+            [class.is-invalid]="hasError('dataAlvo')"
+          />
+          @if (hasError('dataAlvo')) {
+            <span class="form-error" role="alert">{{ getError('dataAlvo') }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Categoria -->
+      <div class="form-group">
+        <label class="form-label" for="categoria">Categoria</label>
+        <select
+          class="form-control"
+          id="categoria"
+          formControlName="categoria"
+          [class.is-invalid]="hasError('categoria')"
+        >
+          <option value="" disabled>Selecione uma categoria</option>
+          <option [value]="CategoriaMeta.VIAGEM">✈️ Viagem</option>
+          <option [value]="CategoriaMeta.RESERVA_EMERGENCIA">🛡️ Reserva de Emergência</option>
+          <option [value]="CategoriaMeta.COMPRA">🛒 Compra</option>
+          <option [value]="CategoriaMeta.INVESTIMENTO">📈 Investimento</option>
+          <option [value]="CategoriaMeta.OUTRO">🎯 Outro</option>
+        </select>
+        @if (hasError('categoria')) {
+          <span class="form-error" role="alert">{{ getError('categoria') }}</span>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="goal-form__actions">
+        <a class="btn btn--secondary" routerLink="/goals">Cancelar</a>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          id="btn-submit-meta"
+          [disabled]="loading()"
+          [attr.aria-busy]="loading()"
+        >
+          @if (loading()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Salvando...
+          } @else {
+            {{ isEditMode() ? 'Salvar Alterações' : 'Criar Meta' }}
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

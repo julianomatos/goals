@@ -1,0 +1,17 @@
+<div
+  class="progress-bar"
+  role="progressbar"
+  [attr.aria-valuenow]="clamped()"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [attr.aria-label]="'Progresso: ' + clamped() + '%'"
+>
+  <div class="progress-bar__track">
+    <div
+      class="progress-bar__fill"
+      [class]="'progress-bar__fill--' + statusClass()"
+      [style.width.%]="clamped()"
+    ></div>
+  </div>
+  <span class="progress-bar__label">{{ clamped() }}%</span>
+</div>

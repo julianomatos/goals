@@ -1,0 +1,116 @@
+<section class="goal-list">
+
+  <!-- Page Header -->
+  <div class="goal-list__header">
+    <div>
+      <h1 class="goal-list__title">Minhas Metas</h1>
+      <p class="goal-list__subtitle">Acompanhe seu progresso financeiro</p>
+    </div>
+    <a
+      class="btn btn--primary"
+      routerLink="/goals/new"
+      id="btn-nova-meta"
+    >
+      + Nova Meta
+    </a>
+  </div>
+
+  <!-- Filters -->
+  @if (!loading() && !error()) {
+    <div class="goal-list__filters" role="group" aria-label="Filtros">
+      <select
+        class="filter-select"
+        id="filter-categoria"
+        aria-label="Filtrar por categoria"
+        [value]="categoryFilter()"
+        (change)="categoryFilter.set($any($event.target).value)"
+      >
+        <option value="ALL">Todas as categorias</option>
+        <option [value]="CategoriaMeta.VIAGEM">✈️ Viagem</option>
+        <option [value]="CategoriaMeta.RESERVA_EMERGENCIA">🛡️ Reserva de Emergência</option>
+        <option [value]="CategoriaMeta.COMPRA">🛒 Compra</option>
+        <option [value]="CategoriaMeta.INVESTIMENTO">📈 Investimento</option>
+        <option [value]="CategoriaMeta.OUTRO">🎯 Outro</option>
+      </select>
+
+      <select
+        class="filter-select"
+        id="filter-status"
+        aria-label="Filtrar por status"
+        [value]="statusFilter()"
+        (change)="statusFilter.set($any($event.target).value)"
+      >
+        <option value="ALL">Todos os status</option>
+        <option [value]="StatusMeta.EM_ANDAMENTO">Em Andamento</option>
+        <option [value]="StatusMeta.CONCLUIDA">Concluída</option>
+        <option [value]="StatusMeta.ATRASADA">Atrasada</option>
+      </select>
+    </div>
+  }
+
+  <!-- Skeleton Loader -->
+  @if (loading()) {
+    <div class="goal-list__grid" aria-busy="true" aria-label="Carregando metas...">
+      @for (i of skeletons; track i) {
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-card__header">
+            <ui-skeleton width="100px" height="14px" />
+            <ui-skeleton width="80px" height="20px" />
+          </div>
+          <ui-skeleton width="75%" height="22px" />
+          <ui-skeleton width="100%" height="8px" />
+          <div class="skeleton-card__values">
+            <ui-skeleton width="90px" height="18px" />
+            <ui-skeleton width="90px" height="18px" />
+          </div>
+          <div class="skeleton-card__footer">
+            <ui-skeleton width="100px" height="14px" />
+            <div class="skeleton-card__actions">
+              <ui-skeleton width="50px" height="28px" />
+              <ui-skeleton width="60px" height="28px" />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="goal-list__state" role="alert">
+      <span class="goal-list__state-icon" aria-hidden="true">⚠️</span>
+      <h2 class="goal-list__state-title">Não foi possível carregar suas metas</h2>
+      <p class="goal-list__state-desc">Verifique sua conexão e tente novamente.</p>
+      <button class="btn btn--primary" (click)="retry()" id="btn-retry">
+        Tentar Novamente
+      </button>
+    </div>
+  }
+
+  <!-- Empty State -->
+  @if (!loading() && !error() && filteredGoals().length === 0) {
+    <div class="goal-list__state">
+      <span class="goal-list__state-icon" aria-hidden="true">🎯</span>
+      <h2 class="goal-list__state-title">Nenhuma meta encontrada</h2>
+      <p class="goal-list__state-desc">
+        Você ainda não possui metas financeiras. Que tal criar a primeira?
+      </p>
+      <a class="btn btn--primary" routerLink="/goals/new" id="btn-primeira-meta">
+        Criar Primeira Meta
+      </a>
+    </div>
+  }
+
+  <!-- Goal Cards Grid -->
+  @if (!loading() && !error() && filteredGoals().length > 0) {
+    <div class="goal-list__grid">
+      @for (goal of filteredGoals(); track goal.id) {
+        <goal-card
+          [goal]="goal"
+          (deleteClicked)="onDelete($event)"
+        />
+      }
+    </div>
+  }
+
+</section>

@@ -1,0 +1,21 @@
+<header class="app-header">
+  <div class="container app-header__inner">
+    <a class="app-header__logo" href="/" aria-label="Goals – página inicial">
+      <span class="app-header__logo-icon" aria-hidden="true">🎯</span>
+      <span class="app-header__logo-text">Goals</span>
+    </a>
+    <nav class="app-header__nav" aria-label="Navegação principal">
+      <a class="app-header__nav-link" routerLink="/goals" routerLinkActive="active">
+        Minhas Metas
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="container">
+    <router-outlet />
+  </div>
+</main>
+
+<ui-toast />

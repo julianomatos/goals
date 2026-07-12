@@ -1,0 +1,17 @@
+# Backend
+backend/target/
+backend/*.class
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Ambiente
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/

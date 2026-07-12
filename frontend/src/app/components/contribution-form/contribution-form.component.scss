@@ -1,0 +1,43 @@
+.contribution-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.contribution-form__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--sp-2);
+}
+
+// Reuse from goal-form
+.input-currency {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &__prefix {
+    position: absolute;
+    left: var(--sp-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .form-control { padding-left: 2.5rem; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}

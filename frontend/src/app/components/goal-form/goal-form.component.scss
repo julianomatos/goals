@@ -1,0 +1,82 @@
+.goal-form-page {
+  display: flex;
+  justify-content: center;
+}
+
+.goal-form-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-8);
+
+  @media (max-width: 640px) { padding: var(--sp-5); }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-8);
+  }
+
+  &__title { font-size: var(--text-2xl); font-weight: 800; }
+
+  &__loading {
+    text-align: center;
+    color: var(--color-text-secondary);
+    padding: var(--sp-8);
+    font-size: var(--text-sm);
+  }
+}
+
+.goal-form { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+.goal-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+
+.goal-form__actions {
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: flex-end;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+// ── Currency input ────────────────────────────────────────────────────────────
+.input-currency {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &__prefix {
+    position: absolute;
+    left: var(--sp-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .form-control { padding-left: 2.5rem; }
+}
+
+// ── Submit spinner ────────────────────────────────────────────────────────────
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}

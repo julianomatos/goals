@@ -1,0 +1,127 @@
+<div class="goal-detail">
+
+  <!-- Skeleton -->
+  @if (loading()) {
+    <div class="detail-skeleton" aria-busy="true" aria-label="Carregando meta...">
+      <div class="detail-skeleton__header">
+        <ui-skeleton width="80px" height="32px" />
+        <ui-skeleton width="120px" height="32px" />
+      </div>
+      <ui-skeleton width="60%" height="36px" />
+      <ui-skeleton width="100%" height="10px" />
+      <div class="detail-skeleton__row">
+        <ui-skeleton width="100%" height="160px" />
+        <ui-skeleton width="100%" height="280px" />
+      </div>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="detail-state" role="alert">
+      <span class="detail-state__icon" aria-hidden="true">⚠️</span>
+      <h1 class="detail-state__title">Não foi possível carregar a meta</h1>
+      <button class="btn btn--primary" (click)="reload()" id="btn-detail-retry">Tentar Novamente</button>
+    </div>
+  }
+
+  <!-- Content -->
+  @if (!loading() && !error() && goal()) {
+    <!-- Page actions -->
+    <div class="detail-actions">
+      <a class="btn btn--ghost btn--sm" routerLink="/goals">← Voltar</a>
+      <div class="detail-actions__right">
+        <a class="btn btn--secondary btn--sm" [routerLink]="['/goals', goal()!.id, 'edit']">Editar</a>
+        <button class="btn btn--danger btn--sm" (click)="onDelete()" id="btn-delete-goal">Excluir</button>
+      </div>
+    </div>
+
+    <!-- Overview card -->
+    <section class="detail-card detail-card--overview" aria-label="Visão geral da meta">
+      <div class="detail-card__header">
+        <h1 class="detail-card__title">{{ goal()!.titulo }}</h1>
+        <span class="detail-badge" [class]="'detail-badge--' + goal()!.status.toLowerCase().replace('_', '-')">
+          {{ goal()!.status === StatusMeta.EM_ANDAMENTO ? 'Em Andamento' :
+             goal()!.status === StatusMeta.CONCLUIDA    ? 'Concluída'    : 'Atrasada' }}
+        </span>
+      </div>
+
+      <ui-progress-bar [value]="goal()!.progresso" [status]="goal()!.status" />
+
+      <div class="detail-values">
+        <div class="detail-value">
+          <span class="detail-value__label">Acumulado</span>
+          <span class="detail-value__amount">{{ goal()!.valorAtual | currency:'BRL':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="detail-value detail-value--center">
+          <span class="detail-value__label">Progresso</span>
+          <span class="detail-value__amount detail-value__amount--highlight">{{ goal()!.progresso | number:'1.0-0' }}%</span>
+        </div>
+        <div class="detail-value detail-value--right">
+          <span class="detail-value__label">Meta</span>
+          <span class="detail-value__amount">{{ goal()!.valorAlvo | currency:'BRL':'symbol':'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <p class="detail-date">📅 Data alvo: {{ goal()!.dataAlvo | date:'dd/MM/yyyy' }}</p>
+    </section>
+
+    <!-- Side by side: projection + contribution form -->
+    <div class="detail-grid">
+
+      <!-- Projection -->
+      <section class="detail-card" aria-label="Projeção">
+        <h2 class="detail-card__subtitle">📊 Projeção</h2>
+
+        @if (projection(); as proj) {
+          @if (!proj.dadosSuficientes) {
+            <p class="detail-info">Dados insuficientes para calcular a projeção. Adicione mais aportes para obter uma estimativa.</p>
+          } @else {
+            <div class="projection-items">
+              @if (proj.dataEstimadaConclusao) {
+                <div class="projection-item">
+                  <span class="projection-item__label">Conclusão estimada</span>
+                  <span class="projection-item__value">{{ proj.dataEstimadaConclusao | date:'dd/MM/yyyy' }}</span>
+                </div>
+              }
+              @if (proj.aporteMensalSugerido !== null) {
+                <div class="projection-item">
+                  <span class="projection-item__label">Aporte mensal sugerido</span>
+                  <span class="projection-item__value projection-item__value--primary">
+                    {{ proj.aporteMensalSugerido | currency:'BRL':'symbol':'1.2-2' }}
+                  </span>
+                </div>
+              }
+            </div>
+          }
+        }
+      </section>
+
+      <!-- Contribution form -->
+      <section class="detail-card" aria-label="Registrar aporte">
+        <app-contribution-form [goalId]="goal()!.id" (contributed)="reload()" />
+      </section>
+
+    </div>
+
+    <!-- Contributions history -->
+    <section class="detail-card" aria-label="Histórico de aportes">
+      <h2 class="detail-card__subtitle">📋 Histórico de Aportes</h2>
+
+      @if (contributions().length === 0) {
+        <p class="detail-info">Nenhum aporte registrado ainda. Adicione seu primeiro aporte!</p>
+      } @else {
+        <div class="contributions-list">
+          @for (c of contributions(); track c.id) {
+            <div class="contribution-row">
+              <span class="contribution-row__date">{{ c.data | date:'dd/MM/yyyy' }}</span>
+              <span class="contribution-row__obs">{{ c.observacao || '—' }}</span>
+              <span class="contribution-row__valor">{{ c.valor | currency:'BRL':'symbol':'1.2-2' }}</span>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+</div>

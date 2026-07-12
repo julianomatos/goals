@@ -1,0 +1,59 @@
+<article
+  class="goal-card"
+  [class]="'goal-card--' + statusClass()"
+  [attr.aria-label]="'Meta: ' + goal().titulo"
+>
+  <header class="goal-card__header">
+    <span class="goal-card__category">
+      <span aria-hidden="true">{{ icon() }}</span>
+      {{ categoryLabel() }}
+    </span>
+    <span class="goal-card__badge" [class]="'badge--' + statusClass()">
+      {{ statusLabel() }}
+    </span>
+  </header>
+
+  <h2 class="goal-card__title">{{ goal().titulo }}</h2>
+
+  <div class="goal-card__progress">
+    <ui-progress-bar [value]="goal().progresso" [status]="goal().status" />
+  </div>
+
+  <div class="goal-card__values">
+    <div class="goal-card__value">
+      <span class="goal-card__value-label">Acumulado</span>
+      <span class="goal-card__value-amount">
+        {{ goal().valorAtual | currency:'BRL':'symbol':'1.2-2' }}
+      </span>
+    </div>
+    <div class="goal-card__value goal-card__value--right">
+      <span class="goal-card__value-label">Meta</span>
+      <span class="goal-card__value-amount goal-card__value-amount--target">
+        {{ goal().valorAlvo | currency:'BRL':'symbol':'1.2-2' }}
+      </span>
+    </div>
+  </div>
+
+  <footer class="goal-card__footer">
+    <span class="goal-card__date" aria-label="Data alvo">
+      📅 {{ goal().dataAlvo | date:'dd/MM/yyyy' }}
+    </span>
+    <div class="goal-card__actions">
+      <a
+        class="btn btn--ghost btn--sm"
+        [routerLink]="['/goals', goal().id]"
+        [attr.aria-label]="'Ver detalhes de ' + goal().titulo"
+      >Ver</a>
+      <a
+        class="btn btn--secondary btn--sm"
+        [routerLink]="['/goals', goal().id, 'edit']"
+        [attr.aria-label]="'Editar ' + goal().titulo"
+      >Editar</a>
+      <button
+        class="btn btn--danger btn--sm"
+        (click)="deleteClicked.emit(goal().id)"
+        [attr.aria-label]="'Excluir ' + goal().titulo"
+      >Excluir</button>
+    </div>
+  </footer>
+</article>

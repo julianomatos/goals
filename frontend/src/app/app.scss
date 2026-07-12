@@ -1,0 +1,59 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 12, 20, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: opacity var(--t-fast);
+
+  &:hover { opacity: 0.8; }
+}
+
+.app-header__logo-icon { font-size: 1.5rem; }
+
+.app-header__logo-text {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-header__nav { display: flex; gap: var(--sp-2); }
+
+.app-header__nav-link {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: all var(--t-fast);
+
+  &:hover, &.active {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+  }
+}
+
+.app-main {
+  padding: var(--sp-8) 0 var(--sp-16);
+  min-height: calc(100vh - 64px);
+}
