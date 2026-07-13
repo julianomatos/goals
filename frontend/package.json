@@ -1,5 +1,5 @@
 {
-  "name": "goals-frontend",
+  "name": "goals",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
