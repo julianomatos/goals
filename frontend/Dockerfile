@@ -16,9 +16,7 @@ FROM nginx:alpine
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Ajuste o caminho abaixo conforme o outputPath do angular.json
-# (geralmente dist/<nome-do-projeto>/browser no Angular 17+, ou dist/<nome-do-projeto> em versões anteriores)
-COPY --from=build /app/dist/goals/browser /usr/share/nginx/html
+COPY --from=build /app/dist/goals-frontend/browser /usr/share/nginx/html
 
 EXPOSE 80
 
